@@ -27,7 +27,7 @@ const areas = [
     items: ['Versioned REST, OpenAPI', 'JWT, RBAC, session flows', 'Webhooks & third-party sync']
   },
   {
-    title: 'Data',
+    title: 'Databases',
     items: ['PostgreSQL & MySQL modeling', 'Migrations, indexing, reporting queries', 'Redis caching layers']
   },
   {
@@ -39,8 +39,8 @@ const areas = [
     items: ['Vue.js & React SPAs', 'Admin dashboards consuming DRF/Laravel APIs', 'Bootstrap and custom CSS']
   },
   {
-    title: 'Ops',
-    items: ['Docker Compose on VPS', 'Nginx, SSL, Linux hardening', 'AWS & basic CI/CD']
+    title: 'DevOps',
+    items: ['Docker Compose on VPS', 'Nginx, SSL, Linux hardening', 'AWS, DigitalOcean & CI/CD pipelines']
   },
   {
     title: 'Quality',
@@ -73,7 +73,9 @@ const stackTags = [
   'Redis',
   'Docker',
   'AWS',
+  'DigitalOcean',
   'Nginx',
+  'CI/CD',
   'Celery',
   'Git',
   'Linux'

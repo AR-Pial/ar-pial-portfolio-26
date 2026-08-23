@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue'
 import { RouterView } from 'vue-router'
+import BackToTop from './components/BackToTop.vue'
 import CursorGlow from './components/CursorGlow.vue'
 import LoadingScreen from './components/LoadingScreen.vue'
 
@@ -39,5 +40,6 @@ onMounted(() => {
   <template v-else>
     <CursorGlow />
     <RouterView :theme="theme" @toggle-theme="toggleTheme" />
+    <BackToTop />
   </template>
 </template>

@@ -57,8 +57,9 @@ const aiFlow = [
             and deployment pipelines.
           </p>
           <p>
-            I work well with product teams who need someone to own the server side, integrate third parties, and
-            keep the frontend honest about what the API actually does.
+            On the data side I work with PostgreSQL, MySQL, and Redis — modeling, migrations, and caching. On the
+            ops side I ship with Docker on Linux VPS, Nginx, and AWS with CI/CD so systems stay reliable after
+            launch.
           </p>
         </div>
         <div class="about-points">

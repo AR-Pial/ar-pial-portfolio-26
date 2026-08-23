@@ -5,9 +5,13 @@ import RotatingText from './RotatingText.vue'
 
 const focusAreas = [
   'REST APIs',
-  'Django backends',
+  'Python backends',
+  'PHP systems',
+  'JavaScript frontends',
+  'Project management',
+  'DevOps',
+  'Server deploy & maintain',
   'AI integrations',
-  'Laravel systems',
   'Full stack delivery'
 ]
 </script>
@@ -33,17 +37,17 @@ const focusAreas = [
             <span class="line dim">Rahman Pial</span>
           </h1>
           <p class="hero-intro">
-            I design and ship backend systems — REST APIs, databases, auth, and deployments — then wire them to
-            Vue frontends when the product needs a full stack.
+            I turn messy product ideas into clean, scalable backends — APIs, databases, auth, and deploys —
+            and wire them to Vue frontends when the job calls for full stack. AI integrations are my edge.
           </p>
           <div class="hero-actions">
             <a href="#projects" class="btn-primary">Selected work</a>
             <a href="#contact" class="btn-secondary">Get in touch</a>
           </div>
           <div class="hero-metrics">
-            <HeroMetric :value="3" suffix="+" label="Years" />
-            <HeroMetric :value="15" suffix="+" label="Projects" />
-            <HeroMetric :value="3" label="Companies" />
+            <HeroMetric :value="4" suffix="+" label="Years" />
+            <HeroMetric :value="30" suffix="+" label="Projects" />
+            <HeroMetric :value="15" suffix="+" label="Companies / Clients" />
           </div>
         </div>
 
@@ -55,13 +59,18 @@ const focusAreas = [
           <pre class="hero-code" aria-label="Code sample"><code><span class="code-kw">class</span> <span class="code-class">Engineer</span>:
   <span class="code-name">name</span> = <span class="code-str">"AR Pial"</span>
   <span class="code-name">focus</span> = [
-    <span class="code-str">"REST APIs"</span>,
-    <span class="code-str">"PostgreSQL"</span>,
+    <span class="code-str">"Python"</span>,
+    <span class="code-str">"PHP"</span>,
+    <span class="code-str">"JavaScript"</span>,
+    <span class="code-str">"DevOps"</span>,
+    <span class="code-str">"server deploy"</span>,
   ]
   <span class="code-name">stacks</span> = [
     <span class="code-str">"Django"</span>,
     <span class="code-str">"Laravel"</span>,
     <span class="code-str">"FastAPI"</span>,
+    <span class="code-str">"Vue.js"</span>,
+    <span class="code-str">"React"</span>,
   ]
   <span class="code-name">ai</span> = [<span class="code-str">"LLM APIs"</span>, <span class="code-str">"automation"</span>]
 

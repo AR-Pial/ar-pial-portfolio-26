@@ -20,8 +20,8 @@ const submitted = ref(false)
 const sending = ref(false)
 
 const contacts = [
-  { label: 'Email', value: 'pial@example.com', href: 'mailto:pial@example.com' },
-  { label: 'Phone', value: '+880 1XXX-XXXXXX', href: 'tel:+8801000000000' },
+  { label: 'Email', value: 'arpialcodes@gmail.com', href: 'mailto:arpialcodes@gmail.com' },
+  { label: 'Phone', value: '01758334834', href: 'tel:+8801758334834' },
   { label: 'Location', value: 'Dhaka, Bangladesh', href: null }
 ]
 
@@ -57,7 +57,7 @@ const mailtoLink = computed(() => {
     subject: `[Portfolio] ${form.subject}`,
     body
   })
-  return `mailto:pial@example.com?${params.toString()}`
+  return `mailto:arpialcodes@gmail.com?${params.toString()}`
 })
 
 const selectInquiry = (type) => {
@@ -212,7 +212,7 @@ const resetForm = () => {
                   {{ sending ? 'Opening…' : 'Send via email' }}
                 </button>
                 <button type="button" class="btn-secondary" @click="resetForm">Reset</button>
-                <p class="form-note">Replace placeholder email in ContactSection.vue with your real address.</p>
+                <p class="form-note">Submissions open your mail client to arpialcodes@gmail.com.</p>
               </div>
             </form>
           </div>
