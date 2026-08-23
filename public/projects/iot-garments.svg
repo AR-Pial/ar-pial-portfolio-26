@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#042f2e"/>
+  <rect x="50" y="50" width="700" height="400" rx="16" fill="#134e4a"/>
+  <text x="80" y="100" fill="#ccfbf1" font-family="system-ui" font-size="22" font-weight="700">IoT Factory Monitor</text>
+  <polyline points="100,350 200,280 300,320 400,200 500,240 600,150 700,180" stroke="#34d399" stroke-width="3" fill="none"/>
+  <circle cx="200" cy="280" r="8" fill="#34d399"/>
+  <circle cx="400" cy="200" r="8" fill="#fbbf24"/>
+  <circle cx="600" cy="150" r="8" fill="#34d399"/>
+  <text x="80" y="420" fill="#5eead4" font-family="system-ui" font-size="14">FastAPI � WebSockets � Live metrics</text>
+</svg>

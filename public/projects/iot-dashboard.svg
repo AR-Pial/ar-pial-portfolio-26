@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#042f2e"/>
+  <rect x="80" y="80" width="640" height="340" rx="12" fill="#134e4a"/>
+  <rect x="110" y="120" width="180" height="100" rx="8" fill="#042f2e"/>
+  <rect x="310" y="120" width="180" height="100" rx="8" fill="#042f2e"/>
+  <rect x="510" y="120" width="180" height="100" rx="8" fill="#042f2e" stroke="#fbbf24"/>
+  <rect x="110" y="240" width="580" height="140" rx="8" fill="#042f2e"/>
+  <polyline points="130,340 230,280 330,300 430,220 530,250 630,200" stroke="#34d399" stroke-width="2" fill="none"/>
+</svg>

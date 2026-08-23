@@ -1,37 +1,74 @@
 <script setup>
-import RevealBlock from './RevealBlock.vue'
+import AmbientCanvas from './AmbientCanvas.vue'
+import HeroMetric from './HeroMetric.vue'
+import RotatingText from './RotatingText.vue'
+
+const focusAreas = [
+  'REST APIs',
+  'Django backends',
+  'AI integrations',
+  'Laravel systems',
+  'Full stack delivery'
+]
 </script>
 
 <template>
-  <section id="home" class="hero-section d-flex align-items-center">
-    <div class="container py-5">
-      <RevealBlock>
-        <div class="row align-items-center gy-4">
-          <div class="col-lg-8">
-            <span class="badge text-bg-info rounded-pill px-3 py-2 mb-3">Software Engineer</span>
-            <h1 class="display-4 fw-bold text-white mb-3">Md. Araphat Rahman Pial</h1>
-            <h2 class="h4 text-light-emphasis mb-3">Software Engineer | Full Stack Developer</h2>
-            <p class="lead text-light mb-4">
-              Software Engineer with 3+ years of experience in Django, Laravel, and Vue.js.
-            </p>
-            <div class="d-flex flex-wrap gap-3">
-              <a href="#projects" class="btn btn-info btn-lg px-4 rounded-pill">View Projects</a>
-              <a href="#" class="btn btn-outline-light btn-lg px-4 rounded-pill">
-                <i class="bi bi-download me-2"></i>Download Resume
-              </a>
-            </div>
+  <section id="home" class="hero">
+    <div class="hero-ambient" aria-hidden="true">
+      <AmbientCanvas :density="100" :link-distance="155" :line-alpha="0.3" />
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-layout">
+        <div class="hero-main">
+          <p class="hero-role">
+            <span class="status-pulse" aria-hidden="true"></span>
+            Software Engineer ·
+            <RotatingText :items="focusAreas" />
+          </p>
+          <h1 class="hero-title">
+            <span class="line">Araphat</span>
+            <span class="line dim">Rahman Pial</span>
+          </h1>
+          <p class="hero-intro">
+            I design and ship backend systems — REST APIs, databases, auth, and deployments — then wire them to
+            Vue frontends when the product needs a full stack.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">Selected work</a>
+            <a href="#contact" class="btn-secondary">Get in touch</a>
           </div>
-          <div class="col-lg-4">
-            <div class="hero-card p-4">
-              <p class="text-uppercase text-info fw-semibold small mb-2">Core Strength</p>
-              <h3 class="h5 mb-3">Building scalable backend products</h3>
-              <p class="mb-0 text-secondary">
-                Production-ready APIs, maintainable architecture, and deployment-focused engineering.
-              </p>
-            </div>
+          <div class="hero-metrics">
+            <HeroMetric :value="3" suffix="+" label="Years" />
+            <HeroMetric :value="15" suffix="+" label="Projects" />
+            <HeroMetric :value="3" label="Companies" />
           </div>
         </div>
-      </RevealBlock>
+
+        <aside class="surface hero-panel hero-code-panel ai-glow-border">
+          <div class="hero-code-shine" aria-hidden="true"></div>
+          <p class="hero-panel-label">
+            <span class="terminal-prompt">&gt;</span> engineer.py<span class="cursor-blink">_</span>
+          </p>
+          <pre class="hero-code" aria-label="Code sample"><code><span class="code-kw">class</span> <span class="code-class">Engineer</span>:
+  <span class="code-name">name</span> = <span class="code-str">"AR Pial"</span>
+  <span class="code-name">focus</span> = [
+    <span class="code-str">"REST APIs"</span>,
+    <span class="code-str">"PostgreSQL"</span>,
+  ]
+  <span class="code-name">stacks</span> = [
+    <span class="code-str">"Django"</span>,
+    <span class="code-str">"Laravel"</span>,
+    <span class="code-str">"FastAPI"</span>,
+  ]
+  <span class="code-name">ai</span> = [<span class="code-str">"LLM APIs"</span>, <span class="code-str">"automation"</span>]
+
+  <span class="code-kw">def</span> <span class="code-fn">build</span>(<span class="code-param">product</span>):
+      <span class="code-kw">return</span> <span class="code-fn">scalable_backend</span>(product)<span class="hero-code-caret" aria-hidden="true"></span></code></pre>
+        </aside>
+      </div>
     </div>
   </section>
 </template>

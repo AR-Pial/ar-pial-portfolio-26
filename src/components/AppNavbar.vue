@@ -1,45 +1,78 @@
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+
 defineProps({
-  theme: {
-    type: String,
-    required: true
-  }
+  theme: { type: String, required: true }
 })
 
 defineEmits(['toggle-theme'])
+
+const route = useRoute()
+const scrolled = ref(false)
+const mobileOpen = ref(false)
+
+const links = [
+  { hash: '#home', label: 'Home' },
+  { hash: '#about', label: 'About' },
+  { hash: '#skills', label: 'Skills' },
+  { hash: '#projects', label: 'Work' },
+  { hash: '#experience', label: 'Experience' },
+  { hash: '#contact', label: 'Contact' }
+]
+
+const sectionHref = (hash) => (route.path === '/' ? hash : `/${hash}`)
+
+const onScroll = () => {
+  scrolled.value = window.scrollY > 24
+}
+
+const closeMobile = () => {
+  mobileOpen.value = false
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+})
 </script>
 
 <template>
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top nav-glass" aria-label="Main navigation">
-    <div class="container">
-      <a class="navbar-brand fw-semibold" href="#home">Araphat Pial</a>
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#mainNav"
-        aria-controls="mainNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div id="mainNav" class="collapse navbar-collapse">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-          <li class="nav-item ms-lg-2">
-            <button class="btn btn-sm btn-outline-light rounded-pill px-3 mt-2 mt-lg-0" @click="$emit('toggle-theme')">
-              <i :class="theme === 'dark' ? 'bi bi-sun me-2' : 'bi bi-moon-stars me-2'"></i>
-              {{ theme === 'dark' ? 'Light' : 'Dark' }}
-            </button>
-          </li>
-        </ul>
+  <header :class="['nav-wrap', { scrolled }]" role="banner">
+    <div class="container nav-inner position-relative">
+      <RouterLink class="nav-logo" to="/" @click="closeMobile">
+        AR <span>Pial</span>
+      </RouterLink>
+
+      <ul class="nav-links">
+        <li v-for="link in links" :key="link.hash">
+          <a :href="sectionHref(link.hash)">{{ link.label }}</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-theme-btn" aria-label="Toggle theme" @click="$emit('toggle-theme')">
+          <i :class="theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon'"></i>
+        </button>
+        <a :href="sectionHref('#contact')" class="btn-primary d-none d-lg-inline-flex" style="padding: 0.5rem 1rem; font-size: 0.8125rem">
+          Contact
+        </a>
+        <button
+          type="button"
+          class="nav-mobile-btn d-lg-none"
+          aria-label="Menu"
+          @click="mobileOpen = !mobileOpen"
+        >
+          <i :class="mobileOpen ? 'bi bi-x-lg' : 'bi bi-list'"></i>
+        </button>
       </div>
+
+      <nav :class="['nav-mobile-menu', { open: mobileOpen }]" aria-label="Mobile">
+        <a v-for="link in links" :key="link.hash" :href="sectionHref(link.hash)" @click="closeMobile">{{ link.label }}</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 </template>

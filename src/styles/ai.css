@@ -1,0 +1,464 @@
+/* ─── AI components ─── */
+.ai-pipeline-wrap {
+  margin-top: 1.25rem;
+}
+
+.ai-pipeline-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  margin: 0 0 0.85rem;
+}
+
+.ai-pipeline {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+}
+
+.ai-pipeline-node {
+  flex: 1;
+  min-width: 72px;
+  text-align: center;
+  padding: 0.65rem 0.4rem;
+}
+
+.ai-pipeline-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 0.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: var(--accent-muted);
+  position: relative;
+}
+
+.ai-pipeline-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: ai-dot-pulse 2s ease-in-out infinite;
+}
+
+.ai-pipeline-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ai-pipeline-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-tertiary);
+  margin-top: 0.15rem;
+}
+
+.ai-pipeline-connector {
+  flex: 0 0 28px;
+  align-self: center;
+  position: relative;
+  height: 2px;
+  margin-top: 14px;
+}
+
+.ai-pipeline-line {
+  display: block;
+  height: 2px;
+  background: var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ai-pipeline-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: pipeline-energy 2.2s ease-in-out infinite;
+}
+
+.ai-pipeline-packet {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pipeline-packet 2.2s ease-in-out infinite;
+}
+
+.ai-pipeline-connector:nth-child(4) .ai-pipeline-packet,
+.ai-pipeline-connector:nth-child(6) .ai-pipeline-packet {
+  animation-delay: 0.55s;
+}
+
+.ai-pipeline-connector:nth-child(6) .ai-pipeline-line::after {
+  animation-delay: 1.1s;
+}
+
+@keyframes pipeline-energy {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pipeline-packet {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 6px);
+    opacity: 0;
+  }
+}
+
+/* Terminal */
+.ai-terminal {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--code-bg);
+}
+
+.ai-terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.ai-terminal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border-hover);
+}
+
+.ai-terminal-dot:nth-child(1) {
+  background: #ef4444;
+  opacity: 0.7;
+}
+.ai-terminal-dot:nth-child(2) {
+  background: #eab308;
+  opacity: 0.7;
+}
+.ai-terminal-dot:nth-child(3) {
+  background: #22c55e;
+  opacity: 0.7;
+}
+
+.ai-terminal-title {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-tertiary);
+}
+
+.ai-terminal-body {
+  padding: 0.65rem 0.75rem;
+  min-height: 5.5rem;
+}
+
+.ai-terminal-line {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.65;
+  color: var(--text-tertiary);
+  margin: 0;
+  transition: color 0.3s ease, opacity 0.3s ease;
+  opacity: 0.45;
+}
+
+.ai-terminal-line.active {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.ai-terminal-prompt {
+  color: #22c55e;
+  margin-right: 0.35rem;
+}
+
+/* Orbit */
+.ai-orbit {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ai-orbit--sm {
+  width: 48px;
+  height: 48px;
+}
+
+.ai-orbit--md {
+  width: 72px;
+  height: 72px;
+}
+
+.ai-orbit-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(59, 130, 246, 0.25);
+  border-radius: 50%;
+  animation: orbit-spin 12s linear infinite;
+}
+
+.ai-orbit-ring-2 {
+  inset: 12%;
+  animation-direction: reverse;
+  animation-duration: 8s;
+}
+
+.ai-orbit-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.6);
+  animation: ai-dot-pulse 2s ease-in-out infinite;
+}
+
+.ai-orbit-node {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, 0.8);
+  box-shadow: 0 0 6px rgba(139, 92, 246, 0.5);
+}
+
+.ai-orbit-node-1 {
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: orbit-node 12s linear infinite;
+}
+
+.ai-orbit-node-2 {
+  bottom: 15%;
+  left: 12%;
+  animation: orbit-node 8s linear infinite reverse;
+}
+
+.ai-orbit-node-3 {
+  bottom: 20%;
+  right: 10%;
+  animation: orbit-node 10s linear infinite;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-node {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* Insight card */
+.ai-insight-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.ai-insight-card--compact {
+  margin-bottom: 1.25rem;
+}
+
+.ai-insight-card-inner {
+  padding: 1.5rem;
+  background: var(--surface);
+  position: relative;
+}
+
+.ai-insight-card-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 100% 0%, rgba(59, 130, 246, 0.1), transparent 55%);
+  pointer-events: none;
+}
+
+.ai-insight-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  position: relative;
+  z-index: 1;
+}
+
+.ai-insight-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  margin: 0 0 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ai-insight-title {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.ai-insight-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin: 0 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.ai-insight-card .tag-row {
+  position: relative;
+  z-index: 1;
+}
+
+/* Skills AI layout */
+.skills-ai-layout {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 992px) {
+  .skills-ai-layout {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: stretch;
+  }
+}
+
+.skills-ai-panel-inner .ai-pipeline-wrap {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Experience AI highlight */
+.exp-ai-highlight {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .exp-ai-highlight {
+    grid-template-columns: 1fr 280px;
+    align-items: stretch;
+  }
+}
+
+.exp-item-ai .ai-orbit {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  opacity: 0.85;
+}
+
+.exp-item-ai {
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-item-ai .exp-header,
+.exp-item-ai .exp-role,
+.exp-item-ai ul {
+  position: relative;
+  z-index: 1;
+}
+
+/* About AI strip */
+.about-ai-strip {
+  margin-bottom: 2rem;
+}
+
+/* Projects AI note */
+.projects-ai-note {
+  margin-bottom: 2rem;
+}
+
+/* Contact AI status */
+.contact-ai-status {
+  margin-bottom: 1.5rem;
+}
+
+.certs-ai-card {
+  margin-bottom: 1.25rem;
+}
+
+.edu-ai-path {
+  margin-bottom: 1rem;
+}
+
+.inquiry-opt.inquiry-ai.selected,
+.inquiry-opt.inquiry-ai:hover {
+  border-color: rgba(139, 92, 246, 0.5);
+  color: #a78bfa;
+  background: rgba(139, 92, 246, 0.1);
+}
+
+[data-theme='light'] .inquiry-opt.inquiry-ai.selected {
+  color: #6d28d9;
+}
+
+@media (max-width: 767.98px) {
+  .ai-pipeline-connector {
+    display: none;
+  }
+
+  .ai-pipeline-node {
+    flex: 1 1 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-pipeline-line::after,
+  .ai-pipeline-packet,
+  .ai-orbit-ring,
+  .ai-orbit-node,
+  .ai-orbit-core,
+  .ai-pipeline-pulse {
+    animation: none;
+  }
+}

@@ -1,94 +1,124 @@
 <script setup>
 import { computed, ref } from 'vue'
-import SectionHeading from './SectionHeading.vue'
+import { RouterLink } from 'vue-router'
+import AiInsightCard from './ai/AiInsightCard.vue'
 import RevealBlock from './RevealBlock.vue'
+import SectionAi from './SectionAi.vue'
+import { projects, getFeaturedProject, getLandingProjects } from '../data/projects'
 
 const activeFilter = ref('All')
+const featured = computed(() => getFeaturedProject())
+const landingProjects = computed(() => getLandingProjects())
 
-const projects = [
-  {
-    title: 'Project Management System (Ministry of Industries)',
-    stack: 'Django, Bootstrap, MySQL',
-    description: 'Government-grade project tracking and reporting platform with role-based access control.',
-    link: '#',
-    category: 'Django'
-  },
-  {
-    title: 'Case Management System',
-    stack: 'Laravel, Vue.js, MySQL',
-    description: 'Workflow-based case monitoring and status management system for operational teams.',
-    link: '#',
-    category: 'Laravel'
-  },
-  {
-    title: 'Roclo CRM (UK)',
-    stack: 'Django, Vue.js, Docker',
-    description: 'CRM suite for customer lifecycle, lead tracking, and internal reporting automation.',
-    link: '#',
-    category: 'Django'
-  },
-  {
-    title: 'Defense Today News',
-    stack: 'Django, Bootstrap, PostgreSQL',
-    description: 'Modern news publishing platform with category management and SEO-optimized content pages.',
-    link: '#',
-    category: 'Content'
-  },
-  {
-    title: 'People News BD',
-    stack: 'Laravel, Vue.js, MySQL',
-    description: 'Dynamic media portal with editorial workflows and responsive public-facing user experience.',
-    link: '#',
-    category: 'Content'
-  },
-  {
-    title: 'IoT Garments Monitoring System',
-    stack: 'FastAPI, Vue.js, Docker',
-    description: 'Factory monitoring dashboard for real-time metrics, alerts, and device-driven reporting.',
-    link: '#',
-    category: 'IoT'
+const filters = ['All', ...new Set(projects.map((p) => p.category))]
+
+const filteredProjects = computed(() => {
+  if (activeFilter.value === 'All') {
+    return projects.filter((p) => !p.featured)
   }
-]
+  return projects.filter((p) => p.category === activeFilter.value && !p.featured)
+})
 
-const filters = ['All', ...new Set(projects.map((project) => project.category))]
-
-const filteredProjects = computed(() =>
-  activeFilter.value === 'All' ? projects : projects.filter((project) => project.category === activeFilter.value)
+const showFeatured = computed(
+  () => activeFilter.value === 'All' || featured.value.category === activeFilter.value
 )
 </script>
 
 <template>
-  <section id="projects" class="section-block section-dark">
-    <div class="container">
-      <SectionHeading title="Featured Projects" subtitle="Recent works" />
-      <RevealBlock>
-        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-          <button
-            v-for="filter in filters"
-            :key="filter"
-            class="btn btn-sm rounded-pill px-3"
-            :class="activeFilter === filter ? 'btn-info' : 'btn-outline-secondary'"
-            @click="activeFilter = filter"
-          >
-            {{ filter }}
-          </button>
-        </div>
-        <div class="row g-4">
-          <div v-for="project in filteredProjects" :key="project.title" class="col-md-6 col-xl-4">
-            <article class="card project-card h-100">
-              <div class="card-body p-4 d-flex flex-column">
-                <span class="badge bg-info-subtle text-info-emphasis mb-3 align-self-start">{{ project.category }}</span>
-                <h3 class="h5">{{ project.title }}</h3>
-                <p class="small text-info fw-semibold mb-2">{{ project.stack }}</p>
-                <p class="text-secondary mb-4">{{ project.description }}</p>
-                <a :href="project.link" target="_blank" rel="noopener" class="btn btn-outline-info mt-auto rounded-pill">
-                  Live Link <i class="bi bi-arrow-up-right ms-2"></i>
-                </a>
-              </div>
-            </article>
+  <SectionAi id="projects" glow-side="left" variant="projects">
+    <RevealBlock stagger>
+      <header class="section-header wide">
+        <p class="section-eyebrow">03 / Work</p>
+        <h2 class="section-title">Projects shipped for clients</h2>
+        <p class="section-lead">
+          {{ projects.length }} products across government, media, CRM, and IoT — open any for stack, scope, and
+          outcomes.
+        </p>
+      </header>
+
+      <AiInsightCard
+        class="projects-ai-note"
+        eyebrow="Production delivery"
+        title="APIs first — including AI-backed features"
+        description="Case studies below cover ministry platforms, CRMs, and IoT. Where products need intelligence, I implement the backend bridge: auth, queues, provider calls, and clean responses to the client."
+        :tags="['REST APIs', 'Django', 'Integrations']"
+        compact
+      />
+
+      <div class="showcase-row">
+        <RouterLink
+          v-for="item in landingProjects"
+          :key="item.slug"
+          :to="`/projects/${item.slug}`"
+          class="showcase-tile hover-glow"
+        >
+          <img :src="item.image" :alt="item.title" loading="lazy" />
+          <div class="showcase-tile-body">
+            <p class="showcase-tile-meta">{{ item.category }} · {{ item.year }}</p>
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.client }}</p>
           </div>
+        </RouterLink>
+      </div>
+
+      <div class="filter-row">
+        <button
+          v-for="f in filters"
+          :key="f"
+          type="button"
+          class="filter-btn"
+          :class="{ active: activeFilter === f }"
+          @click="activeFilter = f"
+        >
+          {{ f }}
+        </button>
+      </div>
+
+      <article v-if="showFeatured" class="surface project-featured hover-glow">
+        <div class="project-featured-media">
+          <img :src="featured.image" :alt="featured.title" loading="lazy" />
         </div>
-      </RevealBlock>
-    </div>
-  </section>
+        <div class="project-featured-body">
+          <p class="project-meta-line">{{ featured.category }} · {{ featured.year }}</p>
+          <h3>{{ featured.title }}</h3>
+          <p class="project-client">{{ featured.client }}</p>
+          <p class="project-desc">{{ featured.description }}</p>
+          <ul class="project-bullets">
+            <li v-for="h in featured.highlights" :key="h">{{ h }}</li>
+          </ul>
+          <div class="tag-row" style="margin-bottom: 1.25rem">
+            <span v-for="t in featured.backend" :key="t" class="tag">{{ t }}</span>
+            <span v-for="t in featured.frontend" :key="t" class="tag">{{ t }}</span>
+          </div>
+          <RouterLink :to="`/projects/${featured.slug}`" class="btn-link">
+            Case study <i class="bi bi-arrow-right"></i>
+          </RouterLink>
+        </div>
+      </article>
+
+      <div class="project-grid" style="margin-top: 2.5rem">
+        <article v-for="project in filteredProjects" :key="project.slug" class="surface project-card hover-glow">
+          <RouterLink :to="`/projects/${project.slug}`" class="project-card-thumb">
+            <img :src="project.image" :alt="project.title" loading="lazy" />
+          </RouterLink>
+          <div class="project-card-content">
+            <p class="project-meta-line">{{ project.category }} · {{ project.year }}</p>
+            <h3>
+              <RouterLink :to="`/projects/${project.slug}`">{{ project.title }}</RouterLink>
+            </h3>
+            <p class="project-client">{{ project.client }}</p>
+            <ul class="project-bullets">
+              <li v-for="h in project.highlights.slice(0, 2)" :key="h">{{ h }}</li>
+            </ul>
+            <div class="tag-row" style="margin-bottom: 1rem">
+              <span v-for="t in project.backend.slice(0, 3)" :key="t" class="tag">{{ t }}</span>
+            </div>
+            <RouterLink :to="`/projects/${project.slug}`" class="btn-link">
+              Details <i class="bi bi-arrow-up-right"></i>
+            </RouterLink>
+          </div>
+        </article>
+      </div>
+    </RevealBlock>
+  </SectionAi>
 </template>

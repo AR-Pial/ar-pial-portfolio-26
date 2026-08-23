@@ -1,10 +1,17 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue'
-import HomeView from './views/HomeView.vue'
+import { RouterView } from 'vue-router'
+import CursorGlow from './components/CursorGlow.vue'
 import LoadingScreen from './components/LoadingScreen.vue'
 
+const getInitialTheme = () => {
+  const stored = localStorage.getItem('theme')
+  if (stored === 'light' || stored === 'dark') return stored
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 const isLoading = ref(true)
-const theme = ref(localStorage.getItem('theme') || 'dark')
+const theme = ref(getInitialTheme())
 
 const applyTheme = (nextTheme) => {
   document.documentElement.setAttribute('data-theme', nextTheme)
@@ -23,11 +30,14 @@ onMounted(() => {
   applyTheme(theme.value)
   window.setTimeout(() => {
     isLoading.value = false
-  }, 900)
+  }, 650)
 })
 </script>
 
 <template>
   <LoadingScreen v-if="isLoading" />
-  <HomeView v-else :theme="theme" @toggle-theme="toggleTheme" />
+  <template v-else>
+    <CursorGlow />
+    <RouterView :theme="theme" @toggle-theme="toggleTheme" />
+  </template>
 </template>

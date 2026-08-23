@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0f172a"/>
+  <rect x="60" y="60" width="680" height="380" rx="12" fill="#1e293b"/>
+  <text x="90" y="110" fill="#e2e8f0" font-family="system-ui" font-size="20" font-weight="600">Officer Dashboard</text>
+  <rect x="90" y="140" width="150" height="90" rx="8" fill="#8b5cf6" opacity="0.3"/>
+  <rect x="260" y="140" width="150" height="90" rx="8" fill="#38bdf8" opacity="0.3"/>
+  <rect x="430" y="140" width="150" height="90" rx="8" fill="#34d399" opacity="0.3"/>
+  <rect x="90" y="260" width="620" height="140" rx="8" fill="#0f172a"/>
+  <rect x="110" y="300" width="500" height="8" rx="4" fill="#8b5cf6"/>
+  <rect x="110" y="330" width="400" height="8" rx="4" fill="#38bdf8"/>
+  <rect x="110" y="360" width="350" height="8" rx="4" fill="#34d399"/>
+</svg>

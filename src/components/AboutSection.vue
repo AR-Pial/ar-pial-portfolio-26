@@ -1,60 +1,73 @@
 <script setup>
-import SectionHeading from './SectionHeading.vue'
+import AiInsightCard from './ai/AiInsightCard.vue'
+import AiPipeline from './ai/AiPipeline.vue'
 import RevealBlock from './RevealBlock.vue'
+import SectionAi from './SectionAi.vue'
 
-const highlights = [
+const points = [
   {
-    icon: 'bi-database-gear',
-    title: 'Backend Specialization',
-    description: 'Experienced in Django-based systems, REST API design, and high-reliability backend services.'
+    title: 'Backend-first',
+    text: 'API contracts, data models, and auth before UI polish — foundations that hold up in production.'
   },
   {
-    icon: 'bi-cloud-arrow-up',
-    title: 'DevOps Delivery',
-    description: 'Hands-on with Docker, AWS infrastructure, CI workflows, and Linux VPS deployments.'
+    title: 'Full stack when needed',
+    text: 'Django, Laravel, or FastAPI on the server; Vue on the client. One engineer, end-to-end delivery.'
   },
   {
-    icon: 'bi-lightbulb',
-    title: 'Problem Solving',
-    description: 'Strong algorithmic mindset sharpened through continuous problem-solving on LeetCode.'
+    title: 'Shipped in the real world',
+    text: 'Government portals, CRMs, media platforms, IoT — Docker on Linux VPS and AWS, not localhost demos.'
   }
+]
+
+const aiFlow = [
+  { label: 'Product', sub: 'UI event' },
+  { label: 'Backend', sub: 'your API' },
+  { label: 'Model', sub: 'LLM call' },
+  { label: 'User', sub: 'response' }
 ]
 </script>
 
 <template>
-  <section id="about" class="section-block section-light">
-    <div class="container">
-      <SectionHeading title="About Me" subtitle="Professional profile" />
-      <RevealBlock>
-        <div class="row g-4">
-          <div class="col-lg-6">
-            <div class="card surface-card h-100">
-              <div class="card-body p-4 p-lg-5">
-                <p class="mb-0 text-secondary">
-                  I am a full stack software engineer focused on delivering robust web applications from database design
-                  to polished user interfaces. I enjoy building systems that are practical, scalable, and easy to
-                  maintain across the full development lifecycle.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="row g-3">
-              <div v-for="item in highlights" :key="item.title" class="col-12">
-                <div class="card surface-card">
-                  <div class="card-body p-4 d-flex gap-3">
-                    <i :class="`bi ${item.icon} fs-3 text-info`"></i>
-                    <div>
-                      <h3 class="h6 mb-2">{{ item.title }}</h3>
-                      <p class="mb-0 text-secondary">{{ item.description }}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+  <SectionAi id="about" glow-side="left" variant="about">
+    <RevealBlock stagger>
+      <header class="section-header">
+        <p class="section-eyebrow">01 / About</p>
+        <h2 class="section-title">Engineer focused on systems that last</h2>
+        <p class="section-lead">
+          Based in Bangladesh, building dependable backends for products that need to scale beyond a prototype.
+        </p>
+      </header>
+
+      <AiInsightCard
+        class="about-ai-strip"
+        eyebrow="AI-ready backends"
+        title="I connect products to intelligence — safely"
+        description="Not just calling an API key from the frontend. I build the server layer that handles auth, rate limits, logging, queues, and structured responses so AI features stay maintainable in production."
+        :tags="['LLM APIs', 'Async jobs', 'Secure proxies']"
+        compact
+      >
+        <AiPipeline label="How features reach a model" :steps="aiFlow" />
+      </AiInsightCard>
+
+      <div class="about-layout">
+        <div class="about-copy surface ai-subtle-card hover-glow">
+          <p>
+            I'm <strong>Md. Araphat Rahman Pial</strong> — three years in production software for government,
+            media, CRM, and IoT clients. Most of my time goes into REST APIs, relational databases, permissions,
+            and deployment pipelines.
+          </p>
+          <p>
+            I work well with product teams who need someone to own the server side, integrate third parties, and
+            keep the frontend honest about what the API actually does.
+          </p>
         </div>
-      </RevealBlock>
-    </div>
-  </section>
+        <div class="about-points">
+          <article v-for="item in points" :key="item.title" class="about-point surface hover-glow">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </article>
+        </div>
+      </div>
+    </RevealBlock>
+  </SectionAi>
 </template>
